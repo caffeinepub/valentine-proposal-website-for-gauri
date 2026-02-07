@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1.5rem;
+        
+        /* Romantic Pastel Valentine Theme */
+        --background: 0.98 0.015 15;  /* Soft warm white with hint of pink */
+        --foreground: 0.35 0.08 350;  /* Deep rose text */
+        
+        --card: 0.99 0.01 20;
+        --card-foreground: 0.35 0.08 350;
+        
+        --popover: 0.99 0.01 20;
+        --popover-foreground: 0.35 0.08 350;
+        
+        --primary: 0.75 0.15 350;  /* Rose pink */
+        --primary-foreground: 1 0 0;
+        
+        --secondary: 0.92 0.08 25;  /* Light peach */
+        --secondary-foreground: 0.35 0.08 350;
+        
+        --muted: 0.95 0.05 15;  /* Soft blush */
+        --muted-foreground: 0.55 0.06 340;
+        
+        --accent: 0.88 0.12 340;  /* Blush accent */
+        --accent-foreground: 0.35 0.08 350;
+        
+        --destructive: 0.65 0.20 15;
+        --destructive-foreground: 1 0 0;
+        
+        --border: 0.90 0.05 340;
+        --input: 0.90 0.05 340;
+        --ring: 0.75 0.15 350;
+        
+        --success: 0.75 0.15 350;  /* Rose pink for success */
+        --warning: 0.80 0.15 40;  /* Warm peach */
+    }
+
+    .dark {
+        --background: 0.20 0.05 340;
+        --foreground: 0.98 0.015 15;
+        
+        --card: 0.25 0.06 340;
+        --card-foreground: 0.98 0.015 15;
+        
+        --popover: 0.25 0.06 340;
+        --popover-foreground: 0.98 0.015 15;
+        
+        --primary: 0.75 0.15 350;
+        --primary-foreground: 1 0 0;
+        
+        --secondary: 0.30 0.08 340;
+        --secondary-foreground: 0.98 0.015 15;
+        
+        --muted: 0.30 0.08 340;
+        --muted-foreground: 0.70 0.08 340;
+        
+        --accent: 0.40 0.10 340;
+        --accent-foreground: 0.98 0.015 15;
+        
+        --destructive: 0.65 0.20 15;
+        --destructive-foreground: 1 0 0;
+        
+        --border: 0.35 0.08 340;
+        --input: 0.35 0.08 340;
+        --ring: 0.75 0.15 350;
+        
+        --success: 0.75 0.15 350;
+        --warning: 0.80 0.15 40;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    }
+}
+
+@layer utilities {
+    .heart-cursor {
+        cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="rgb(255,182,193)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+    }
+    
+    .gradient-romantic {
+        background: linear-gradient(135deg, 
+            oklch(0.95 0.08 340) 0%, 
+            oklch(0.92 0.08 25) 50%, 
+            oklch(0.95 0.05 15) 100%);
+    }
+    
+    .gradient-celebration {
+        background: linear-gradient(135deg, 
+            oklch(0.88 0.12 340) 0%, 
+            oklch(0.92 0.08 25) 50%, 
+            oklch(0.95 0.08 340) 100%);
+    }
+}
+
+/* Custom animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { 
+        box-shadow: 0 0 20px oklch(0.75 0.15 350 / 0.4),
+                    0 0 40px oklch(0.75 0.15 350 / 0.2);
+    }
+    50% { 
+        box-shadow: 0 0 30px oklch(0.75 0.15 350 / 0.6),
+                    0 0 60px oklch(0.75 0.15 350 / 0.3);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    75% { transform: translateX(10px) rotate(5deg); }
+}
+
+@keyframes bounce-in {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 1.2s ease-in-out infinite;
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.animate-bounce-in {
+    animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-sparkle {
+    animation: sparkle 1.5s ease-in-out infinite;
+}

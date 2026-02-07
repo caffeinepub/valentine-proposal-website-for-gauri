@@ -1,0 +1,10 @@
+{
+  "frontend/src/index.css": "Custom CSS with romantic pastel Valentine theme using OKLCH colors, featuring faster pulse-glow animation (1.2s instead of 2s) for the Yes button and various other romantic animations.",
+  "frontend/src/App.tsx": "Main application component managing the state between landing and celebration screens, with floating hearts background, audio controls, and updated footer text.",
+  "frontend/src/pages/LandingScreen.tsx": "Interactive landing page with updated teasing messages, smart button positioning logic that ensures the No button maintains separation from the Yes button, and faster Yes button pulse animation for more responsive interactions.",
+  "frontend/src/pages/CelebrationScreen.tsx": "Success celebration screen with confetti, romantic image card, personal memory photos (IMG-20251218-WA0042.jpg and IMG-20251218-WA0043.jpg) displayed with sequential fade-in animations inside a soft pastel card, followed by sequentially animated memory section and \"Just for you\" section featuring romantic quotes from famous authors.",
+  "frontend/src/components/FloatingHearts.tsx": "Background component rendering animated floating hearts and sparkles across the screen with randomized positions, delays, and sizes.",
+  "frontend/src/components/Confetti.tsx": "Confetti animation component that generates and animates 50 colorful pieces in pastel Valentine colors falling across the screen.",
+  "frontend/src/components/AudioControl.tsx": "Audio control component that autoplays soft romantic background music at low volume on page load, with a mute/unmute toggle button using Music and VolumeX icons from lucide-react.",
+  "frontend/src/hooks/useQueries.ts": "Empty file as no backend queries are needed for this frontend-only interactive experience."
+}
